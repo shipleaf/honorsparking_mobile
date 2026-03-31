@@ -30,6 +30,7 @@ yarn-error.*
 *.pem
 
 # local env files
+.env
 .env*.local
 
 # typescript
@@ -41,3 +42,7 @@ app-example
 honorsparking-f2b6e-*.json
 *.serviceAccountKey.json
 *.firebase.json
+
+# Google Services (contains API keys)
+google-services.json
+GoogleService-Info.plist

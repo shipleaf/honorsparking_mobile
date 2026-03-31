@@ -21,6 +21,9 @@ import * as Notifications from "expo-notifications";
 import * as Device from "expo-device";
 import Constants from "expo-constants";
 
+const WEB_URL = process.env.EXPO_PUBLIC_WEB_URL!;
+const API_URL = process.env.EXPO_PUBLIC_API_URL!;
+
 interface NavState {
   url: string;
   canGoBack: boolean;
@@ -182,8 +185,8 @@ export default function WebViewScreen() {
   useEffect(() => {
     const handleBackPress = () => {
       const isRootPage =
-        navState.url === "https://honorsparking-web.vercel.app/" ||
-        navState.url === "https://honorsparking-web.vercel.app/login";
+        navState.url === `${WEB_URL}/` ||
+        navState.url === `${WEB_URL}/login`;
 
       if (navState.canGoBack && !isRootPage) {
         webViewRef.current?.goBack();
@@ -234,7 +237,7 @@ export default function WebViewScreen() {
         case "SOCIAL_LOGIN": {
           /// 소셜 로그인
           const { provider } = messageData;
-          const loginUrl = `https://honorsparking.duckdns.org/api/v1/auth/login/oauth/${provider}`;
+          const loginUrl = `${API_URL}/api/v1/auth/login/oauth/${provider}`;
           Linking.openURL(loginUrl);
           break;
         }
@@ -248,7 +251,7 @@ export default function WebViewScreen() {
 
           if (pushToken) {
             await fetch(
-              "https://honorsparking.duckdns.org/api/v1/expo/push-token",
+              `${API_URL}/api/v1/expo/push-token`,
               {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
@@ -267,7 +270,7 @@ export default function WebViewScreen() {
 
           if (pushToken) {
             await fetch(
-              "https://honorsparking.duckdns.org/api/v1/expo/push-token",
+              `${API_URL}/api/v1/expo/push-token`,
               {
                 method: "DELETE",
                 headers: { "Content-Type": "application/json" },
@@ -325,7 +328,7 @@ export default function WebViewScreen() {
         </View>
       )}
       <WebView
-        source={{ uri: "https://honorsparking-web.vercel.app/" }}
+        source={{ uri: `${WEB_URL}/` }}
         userAgent="Honors-WebView"
         ref={webViewRef}
         onLoadEnd={handleWebViewLoadEnd}
