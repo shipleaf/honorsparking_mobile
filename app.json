@@ -1,0 +1,44 @@
+{
+  "expo": {
+    "name": "HonorsParking",
+    "slug": "honorsparking_native",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "honorsparking",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/icon.png",
+        "backgroundColor": "#ffffff"
+      },
+      "package": "com.anonymous.honorsparking_native",
+      "googleServicesFile": "./google-services.json"
+    },
+    "splash": {
+      "image": "./assets/images/transparent.png",
+      "resizeMode": "cover",
+      "backgroundColor": "#ffffff"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static",
+      "favicon": "./assets/images/favicon.png"
+    },
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "router": {
+        "origin": false
+      },
+      "eas": {
+        "projectId": "a5167031-576d-421e-8a33-a01a6ac1ff04"
+      }
+    }
+  }
+}
